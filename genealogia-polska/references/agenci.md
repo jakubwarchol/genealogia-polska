@@ -4,7 +4,7 @@ Dziel pracę tylko wtedy, gdy użytkownik chce szerokiego szukania, a części s
 
 ## Podział
 
-- Według parafii albo rodzaju źródła: metryki parafii A, metryki parafii B, groby i XX wiek, wojny, prasa, źródła sprzed metryk, cudze drzewa.
+- Według regionu, parafii albo rodzaju źródła: metryki parafii A, metryki parafii B, groby i XX wiek, wojny, prasa, źródła sprzed metryk, cudze drzewa.
 - Jeden serwis z kontem lub ostrym limitem obsługuje jeden agent.
 - Każdy agent dostaje: osoby wyjściowe z numerami, co już wiadomo, listę ksiąg, co sprawdzono bez wyniku, własny podkatalog i budżet stron.
 - Drzewo zmienia tylko prowadzący, po przejrzeniu wyników.

@@ -18,7 +18,7 @@ Procent podawaj tylko jako pomoc, np. „ok. 80%”, razem z powodem. W łańcuc
 
 1. Czy zgadza się imię i nazwisko, z uwzględnieniem wariantów?
 2. Czy zgadza się data lub wiek? O ile się różni?
-3. Czy zgadza się co najmniej jedno z: rodzice, małżonek, numer domu?
+3. Czy zgadza się co najmniej jedno z: rodzice, małżonek, numer domu, dokładne miejsce i data urodzenia z aktu ślubu?
 4. Czy w tej parafii był drugi człowiek o tym imieniu w podobnym wieku? Szukaj go celowo.
 5. Czy kandydat nie zmarł jako dziecko i nie ożenił się z kimś innym?
 6. Czy późniejsze akty (dopiski, zgon, śluby dzieci) pasują?

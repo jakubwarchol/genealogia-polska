@@ -24,7 +24,7 @@ zrodla/
 
 - **Osoba:** imiona, nazwisko rodowe, nazwisko po ślubie, zapis oryginalny, płeć, urodzenie lub chrzest, śmierć z przyczyną, miejsce zamieszkania, zawód.
 - **Rodzina:** małżonkowie, data i miejsce ślubu, dzieci. Każde małżeństwo to osobna rodzina.
-- **Akt:** parafia, wieś, rodzaj, rok, numer aktu, strona, skan, dom, wiek, rodzice, dziadkowie, chrzestni lub świadkowie, dopiski.
+- **Akt:** parafia lub urząd, wyznanie, wieś z dawną nazwą i powiatem, język, rodzaj, rok, numer aktu, strona, skan, dom, wiek, rodzice, dziadkowie, chrzestni lub świadkowie, dopiski.
 - **Grób:** cmentarz, kwatera, współpochowani, napis, zdjęcie.
 - **Dowód:** treść, za czy przeciw, plik lub link, status, data, autor.
 - **Tło:** wojsko, emigracja, zawód, dzieje wsi i epidemie, mapy, prasa.
@@ -99,6 +99,7 @@ Format wymiany między szukaniem a drzewem:
 - `source`: `skan` (akt obejrzany), `indeks` albo `cudze` (cudze drzewo).
 - `certainty`: `pewne`, `prawdopodobne` albo `trop`.
 - `"dead": true`: dodaj, gdy wiadomo, że osoba nie żyje, ale nie ma daty śmierci.
+- Daty juliańskie: do `date` wpisz datę gregoriańską, a zapis z aktu podaj w `original` lub `why`.
 - Daty: `DD.MM.RRRR`, `RRRR`, `ok. RRRR`, `przed RRRR`, `po RRRR`. Gdy znasz tylko chrzest: `03.02.1812 (chrzest)`.
 
 ## `scripts/drzewo.py`
