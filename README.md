@@ -4,7 +4,7 @@ Skill dla Claude do poszukiwań genealogicznych na ziemiach polskich, we wszystk
 
 ## Instalacja
 
-Pobierz [genealogia-polska.zip](https://github.com/jakubwarchol/genealogia-galicja/releases/latest/download/genealogia-polska.zip). Konto na GitHubie nie jest potrzebne.
+Pobierz [genealogia-polska.zip](https://github.com/jakubwarchol/genealogia-polska/releases/latest/download/genealogia-polska.zip). Konto na GitHubie nie jest potrzebne.
 
 - **Claude Code:** rozpakuj zip do `~/.claude/skills/`, tak aby powstał plik `~/.claude/skills/genealogia-polska/SKILL.md`.
 - **Aplikacja Claude lub claude.ai:** wgraj zip w ustawieniach, w części ze skillami.
