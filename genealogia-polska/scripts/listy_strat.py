@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Austro-węgierskie listy strat z I wojny (des.genealogy.net/ou1wk).
+"""Listy strat z I wojny w bazie des.genealogy.net: austro-węgierskie, a z --niemcy Cesarstwa Niemieckiego.
 
-listy_strat.py "wzorzec" lastname=Nowak [lastname=Nowak,place=Tarnow ...]
+listy_strat.py "wzorzec" lastname=Nowak [lastname=Nowak,place=Krakau ...]
+listy_strat.py --niemcy "wzorzec" lastname=Nowak,place=Posen
 
-Wzorzec (regex) filtruje wyniki, "." pokazuje wszystkie. Pola: lastname, firstname, place, month, year.
+Wzorzec (regex) filtruje wyniki, "." pokazuje wszystkie. Pola: lastname, firstname, place;
+w listach austro-węgierskich także month i year. Pobiera najwyżej 20 stron wyników.
 Szukaj wariantów pisowni nazwiska i miejsca. Trafienie nie dowodzi pokrewieństwa.
 """
 import html
@@ -14,14 +16,19 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-URL = "https://des.genealogy.net/ou1wk/search/index?"
+GERMAN = "--niemcy" in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != "--niemcy"]
+URL = f"https://des.genealogy.net/{'eingabe-verlustlisten' if GERMAN else 'ou1wk'}/search/index?"
 
 
 def fetch(**fields):
     rows, page = [], 0
     while True:
-        query = urllib.parse.urlencode({"lastname": "", "firstname": "", "place": "", "month": "", "year": "",
-                                        **fields, "page": page})
+        params = {"lastname": "", "firstname": "", "place": "", "month": "", "year": "", **fields, "page": page}
+        if GERMAN:
+            params = {"lastname": params["lastname"], "firstname": params["firstname"], "value01": params["place"],
+                      "search": "Search", "page": page}
+        query = urllib.parse.urlencode(params)
         time.sleep(3)
         try:
             req = urllib.request.Request(URL + query, headers={"User-Agent": "genealogy-lookup/1.0"})
@@ -45,10 +52,10 @@ def fetch(**fields):
             return total, rows
 
 
-if len(sys.argv) < 3:
+if len(ARGS) < 2:
     sys.exit(__doc__)
-wanted = re.compile(sys.argv[1], re.I)
-for q in sys.argv[2:]:
+wanted = re.compile(ARGS[0], re.I)
+for q in ARGS[1:]:
     total, rows = fetch(**dict(x.split("=", 1) for x in q.split(",")))
     hits = [r for r in rows if wanted.search(r[1])]
     print(f"## {q}: razem {total}, pobrane {len(rows)}, pasujące {len(hits)}")
